@@ -62,6 +62,9 @@ public class clientHandler {
             stmt.setInt(1, id);
             stmt.executeUpdate();
 
+            commandeHandler order_handler = new commandeHandler(URL);
+            order_handler.DeleteAllOrder(id);
+
         } catch(SQLException e) {
             e.printStackTrace();
         }

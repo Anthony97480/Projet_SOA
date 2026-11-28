@@ -9,7 +9,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class MicroServiceApplication {
 
 	public static void main(String[] args) {
-		String db_URL = "jdbc:sqlite:e_commerce.db";
+		String db_URL = "jdbc:sqlite:client.db";
 
 		DatabaseInit.init(db_URL);
 

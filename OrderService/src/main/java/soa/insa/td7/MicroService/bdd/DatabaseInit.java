@@ -4,9 +4,6 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-/*
-
-*/
 
 public class DatabaseInit {
 
@@ -35,7 +32,8 @@ public class DatabaseInit {
     private static void create_commande(String URL) {
         String sql = "CREATE TABLE IF NOT EXISTS orders (" +
                     "id INTEGER PRIMARY KEY AUTOINCREMENT," +
-                    "name TEXT NOT NULL," +
+                    "client_id INTEGER," +
+                    "product_id INTEGER," +
                     "amount INTEGER," +
                     "FOREIGN KEY (client_id) REFERENCES clients(id)" +
                     ");";

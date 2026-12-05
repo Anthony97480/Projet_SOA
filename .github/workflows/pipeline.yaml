@@ -8,7 +8,7 @@ on:
     branches: [main]
 
 jobs:
-  build-orderservice:
+  build-order-service:
     name: Compilation, tests et Docker du microservice OrderService
     runs-on: ubuntu-latest
     
@@ -58,7 +58,7 @@ jobs:
         run: docker rm -f order-service-ci || true
 
 
-  build-orderservice:
+  build-inventory-service:
     name: Compilation, tests et Docker du microservice InventoryService
     runs-on: ubuntu-latest
     

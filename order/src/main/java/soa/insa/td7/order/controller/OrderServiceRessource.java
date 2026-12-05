@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestClient;
+
 import java.util.List;
 
 import soa.insa.td7.order.handler.*;
@@ -42,6 +44,7 @@ public class OrderServiceRessource {
 		return null;
 	}
 
+
 	//Post
 	@PostMapping
 	public String addClient(@RequestParam String lastname, @RequestParam String firstname) {
@@ -52,8 +55,14 @@ public class OrderServiceRessource {
 	@PostMapping("/{clt_id}/order")
 	public String addOrder(@PathVariable int clt_id, @RequestParam int product_id, @RequestParam int amount) {
 		commandes order = new commandes(product_id, amount, clt_id);
-		order_handler.AddOrder(order);
-		return "New order added !";
+		RestClient rest_clt = RestClient.builder().baseUrl("http://localhost:8081").build();
+		StockResponse product = rest_clt.get().uri("/api/stock/{product_id}", product_id).retrieve().body(StockResponse.class);
+		if(product.checkStock(amount)){
+			order_handler.AddOrder(order);
+			return "New order added !";
+		} else {
+			return "there is not enought stock for this product";
+		}
 	}
 
 

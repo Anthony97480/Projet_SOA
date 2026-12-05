@@ -31,19 +31,18 @@ jobs:
         working-directory: ./order
         run: |
           ls -lh target/
-          test -f target/My-Library-Manager-0.0.1.jar
+          test -f target/order-0.0.1-SNAPSHOT.jar
 
       - name: Sauvegarde du JAR
         uses: actions/upload-artifact@v4
-        working-directory: ./order
         with:
           name: Order-service-jar
-          path: target/order-0.0.1-SNAPSHOT.jar
+          path: order/target/order-0.0.1-SNAPSHOT.jar
           if-no-files-found: error
 
       - name: Construction de l'image Docker
         working-directory: ./order
-        run: docker build -t OrderService:1.0 .
+        run: docker build -t order-service:1.0 .
 
       - name: Démarrage du conteneur Docker
         working-directory: ./order
@@ -51,7 +50,7 @@ jobs:
           docker run -d \
           --name order-service-ci \
           -p 8080:8080 \
-          OrderService:1.0
+          order-service:1.0
 
       - name: Arrêt du conteneur
         working-directory: ./order

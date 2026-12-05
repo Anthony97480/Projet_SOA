@@ -1,0 +1,13 @@
+package soa.insa.td7.decouverte;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class DecouverteApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}

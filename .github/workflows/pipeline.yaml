@@ -1,0 +1,59 @@
+name: Application e-commerce
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-orderservice:
+    name: Compilation, tests et Docker du microservice OrderService
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Récupération du code source
+        uses: actions/checkout@v7
+  
+      - name: Installation de Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Compilation et tests Maven
+        working-directory: ./order
+        run: mvn -B -ntp clean verify
+
+      - name: Vérification du JAR
+        working-directory: ./order
+        run: |
+          ls -lh target/
+          test -f target/My-Library-Manager-0.0.1.jar
+
+      - name: Sauvegarde du JAR
+        uses: actions/upload-artifact@v4
+        working-directory: ./order
+        with:
+          name: Order-service-jar
+          path: target/order-0.0.1-SNAPSHOT.jar
+          if-no-files-found: error
+
+      - name: Construction de l'image Docker
+        working-directory: ./order
+        run: docker build -t OrderService:1.0 .
+
+      - name: Démarrage du conteneur Docker
+        working-directory: ./order
+        run: |
+          docker run -d \
+          --name order-service-ci \
+          -p 8080:8080 \
+          OrderService:1.0
+
+      - name: Arrêt du conteneur
+        working-directory: ./order
+        if: always()
+        run: docker rm -f order-service-ci || true

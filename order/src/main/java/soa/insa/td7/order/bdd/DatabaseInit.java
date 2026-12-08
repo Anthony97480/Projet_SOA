@@ -35,6 +35,7 @@ public class DatabaseInit {
                     "client_id INTEGER," +
                     "product_id INTEGER," +
                     "amount INTEGER," +
+                    "status TEXT NOT NULL," +
                     "FOREIGN KEY (client_id) REFERENCES clients(id)" +
                     ");";
         

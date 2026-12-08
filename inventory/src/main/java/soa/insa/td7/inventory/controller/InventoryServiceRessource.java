@@ -32,6 +32,11 @@ public class InventoryServiceRessource {
     public String addProduct(@RequestBody Stock product) {
         return stock_handler.createProduct(product);
     }
+    //faire une bdd de demande de restock
+    @PostMapping("/{product_id}/amount/{request_amount}")
+    public String ReStockRequest(@PathVariable int product_id, @PathVariable int request_amount) {
+        return "Not enought product, waiting for restock";
+    }
 
     //PUT
     @PutMapping("/{product_id}")

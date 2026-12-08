@@ -21,6 +21,7 @@ public class OrderServiceRessource {
 	String db_URL = "jdbc:sqlite:client.db";
 	clientHandler clt_handler = new clientHandler(db_URL);
 	commandeHandler order_handler = new commandeHandler(db_URL);
+	RestClient rest_clt_inventory = RestClient.builder().baseUrl("http://localhost:8081").build();
 	
 
 	//Get
@@ -55,13 +56,20 @@ public class OrderServiceRessource {
 	@PostMapping("/{clt_id}/order")
 	public String addOrder(@PathVariable int clt_id, @RequestParam int product_id, @RequestParam int amount) {
 		commandes order = new commandes(product_id, amount, clt_id);
-		RestClient rest_clt = RestClient.builder().baseUrl("http://localhost:8081").build();
-		StockResponse product = rest_clt.get().uri("/api/stock/{product_id}", product_id).retrieve().body(StockResponse.class);
+
+		StockResponse product = rest_clt_inventory.get().uri("/api/stock/{product_id}", product_id).retrieve().body(StockResponse.class);
+
 		if(product.checkStock(amount)){
+			order.setStatus("Valide");
 			order_handler.AddOrder(order);
 			return "New order added !";
 		} else {
-			return "there is not enought stock for this product";
+			
+			order.setStatus("En_attente");
+			order_handler.AddOrder(order);
+			int request_amount = amount - product.getAmount();
+
+			return rest_clt_inventory.post().uri("/api/stock/{product_id}/amount/{request_amount}", product_id, request_amount).retrieve().body(String.class);
 		}
 	}
 

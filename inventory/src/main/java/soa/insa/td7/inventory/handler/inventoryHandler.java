@@ -5,8 +5,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import soa.insa.td7.inventory.bdd.*;
-import soa.insa.td7.inventory.model.*;
+import soa.insa.td7.inventory.bdd.Database;
+import soa.insa.td7.inventory.model.Stock;
 
 public class inventoryHandler {
     private String URL;
@@ -51,10 +51,29 @@ public class inventoryHandler {
     }
 
     public String updateAmount(int id, int amount) {
-        return "product amount updated";
+        String sql = "UPDATE stock SET amount=? WHERE id=?";
+
+        try(Connection conn = Database.connect(URL); PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, amount);
+            stmt.setInt(2, id);
+            stmt.executeUpdate();
+            return "product amount updated";
+        } catch(SQLException e) {
+            e.printStackTrace();
+            return "Error while adding product";
+        }
     }
 
     public String delProductById(int id) {
-        return "product deleted !";
+        String sql = "DELETE FROM stock WHERE id=?";
+
+        try(Connection conn = Database.connect(URL); PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            stmt.executeUpdate();
+            return "product deleted !";
+        } catch(SQLException e) {
+            e.printStackTrace();
+            return "Error while deleting product";
+        }
     }
 }

@@ -43,7 +43,8 @@ public class commandeHandler {
                     rs.getInt("id"),
                     rs.getInt("product_id"),
                     rs.getInt("amount"),
-                    rs.getInt("client_id")
+                    rs.getInt("client_id"),
+                    rs.getString("status")
                 );
             }
 
@@ -67,7 +68,8 @@ public class commandeHandler {
                     result.getInt("id"),
                     result.getInt("product_id"),
                     result.getInt("amount"),
-                    result.getInt("client_id")
+                    result.getInt("client_id"),
+                    result.getString("status")
                 );
                 liste.add(order);
             }

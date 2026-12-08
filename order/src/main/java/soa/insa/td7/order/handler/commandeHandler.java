@@ -18,12 +18,13 @@ public class commandeHandler {
     }
     
     public void AddOrder(commandes order) {
-    	String sql = "INSERT INTO orders(client_id, product_id, amount) VALUES(?, ?, ?)";
+    	String sql = "INSERT INTO orders(client_id, product_id, amount, status) VALUES(?, ?, ?, ?)";
     	
     	try(Connection conn = Database.connect(URL); PreparedStatement stmt = conn.prepareStatement(sql)){
     		stmt.setInt(2, order.getProductId());
     		stmt.setInt(3, order.getAmount());
     		stmt.setInt(1, order.getClientId());
+            stmt.setString(4, order.getStatus());
 
     		stmt.executeUpdate();
     	} catch(SQLException e) {

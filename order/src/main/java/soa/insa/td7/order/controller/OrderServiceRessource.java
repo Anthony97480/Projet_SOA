@@ -1,5 +1,6 @@
 package soa.insa.td7.order.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,8 +22,11 @@ public class OrderServiceRessource {
 	String db_URL = "jdbc:sqlite:client.db";
 	clientHandler clt_handler = new clientHandler(db_URL);
 	commandeHandler order_handler = new commandeHandler(db_URL);
-	RestClient rest_clt_inventory = RestClient.builder().baseUrl("http://localhost:8081").build();
 	
+	//RestClient rest_clt_inventory = RestClient.builder().baseUrl("http://localhost:8081").build();
+	
+	@Autowired 
+	private RestClient rest_clt_inventory;
 
 	//Get
 	@GetMapping("/{clt_id}")

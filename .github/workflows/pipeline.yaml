@@ -156,3 +156,53 @@ jobs:
         working-directory: ./discovery
         if: always()
         run: docker rm -f discovery-service-ci || true
+
+
+  build-configServer-service:
+    name: Compilation, tests et Docker du microservice InventoryService
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Récupération du code source
+        uses: actions/checkout@v7
+  
+      - name: Installation de Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Compilation et tests Maven
+        working-directory: ./config
+        run: mvn -B -ntp clean verify
+
+      - name: Vérification du JAR
+        working-directory: ./config
+        run: |
+          ls -lh target/
+          test -f target/config-0.0.1-SNAPSHOT.jar
+
+      - name: Sauvegarde du JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: config-service-jar
+          path: config/target/config-0.0.1-SNAPSHOT.jar
+          if-no-files-found: error
+
+      - name: Construction de l'image Docker
+        working-directory: ./config
+        run: docker build -t config-service:1.0 .
+
+      - name: Démarrage du conteneur Docker
+        working-directory: ./config
+        run: |
+          docker run -d \
+          --name config-service-ci \
+          -p 8082:8082 \
+          config-service:1.0
+
+      - name: Arrêt du conteneur
+        working-directory: ./config
+        if: always()
+        run: docker rm -f config-service-ci || true

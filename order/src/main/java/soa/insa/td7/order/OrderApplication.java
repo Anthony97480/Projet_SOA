@@ -13,8 +13,13 @@ public class OrderApplication {
 
 	@Bean
 	@LoadBalanced
-	public RestClient rest_clt_inventory() {
-		return RestClient.builder().baseUrl("http://inventory:8081").build();
+	public RestClient.Builder rest_clt_inventory() {
+		return RestClient.builder();
+	}
+
+	@Bean
+	public RestClient restClientInventory(@LoadBalanced RestClient.Builder builder) {
+		return builder.baseUrl("http://INVENTORY").build();
 	}
 
 

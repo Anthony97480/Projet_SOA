@@ -103,6 +103,56 @@ jobs:
           inventory-service:1.0
 
       - name: Arrêt du conteneur
-        working-directory: ./order
+        working-directory: ./inventory
         if: always()
         run: docker rm -f inventory-service-ci || true
+
+
+  build-discovery-service:
+    name: Compilation, tests et Docker du microservice InventoryService
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Récupération du code source
+        uses: actions/checkout@v7
+  
+      - name: Installation de Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Compilation et tests Maven
+        working-directory: ./discovery
+        run: mvn -B -ntp clean verify
+
+      - name: Vérification du JAR
+        working-directory: ./discovery
+        run: |
+          ls -lh target/
+          test -f target/discovery-0.0.1-SNAPSHOT.jar
+
+      - name: Sauvegarde du JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: discovery-service-jar
+          path: discovery/target/discovery-0.0.1-SNAPSHOT.jar
+          if-no-files-found: error
+
+      - name: Construction de l'image Docker
+        working-directory: ./discovery
+        run: docker build -t discovery-service:1.0 .
+
+      - name: Démarrage du conteneur Docker
+        working-directory: ./discovery
+        run: |
+          docker run -d \
+          --name discovery-service-ci \
+          -p 8761:8761 \
+          discovery-service:1.0
+
+      - name: Arrêt du conteneur
+        working-directory: ./discovery
+        if: always()
+        run: docker rm -f discovery-service-ci || true

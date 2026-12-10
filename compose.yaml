@@ -1,0 +1,44 @@
+
+services:
+
+  discovery:
+    build:
+      context: ./discovery
+    container_name: discovery
+    ports:
+      - "8761:8761"
+    networks:
+      - backend
+    restart: unless-stopped
+
+  inventory:
+    build:
+      context: ./inventory
+    container_name: inventory
+    ports:
+      - "8081:8081"
+    environment:
+      EUREKA_SERVER_URL: http://discovery:8761/eureka/
+    depends_on:
+      - discovery
+    networks:
+      - backend
+    restart: unless-stopped
+
+  order:
+    build:
+      context: ./order
+    container_name: order
+    ports:
+      - "8080:8080"
+    environment:
+      EUREKA_SERVER_URL: http://discovery:8761/eureka/
+    depends_on:
+      - discovery
+    networks:
+      - backend
+    restart: unless-stopped
+
+networks:
+  backend:
+    driver: bridge

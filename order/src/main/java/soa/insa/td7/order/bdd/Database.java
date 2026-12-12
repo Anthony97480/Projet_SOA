@@ -12,7 +12,7 @@ public class Database {
 
     private static String bdd;
 
-    @Value("${db.connect}")
+    @Value("${db.connect:jdbc:sqlite:client.db}")
     public void setBDD(String bdd) {
         Database.bdd = bdd;
     }

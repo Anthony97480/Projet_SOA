@@ -19,11 +19,10 @@ import soa.insa.td7.order.model.*;
 @RestController
 @RequestMapping("/api/client")
 public class OrderServiceRessource {
-	String db_URL = "jdbc:sqlite:client.db";
+	String db_URL = "test";//"jdbc:sqlite:client.db";
 	clientHandler clt_handler = new clientHandler(db_URL);
 	commandeHandler order_handler = new commandeHandler(db_URL);
 	
-	//RestClient rest_clt_inventory = RestClient.builder().baseUrl("http://localhost:8081").build();
 	
 	@Autowired 
 	private RestClient rest_clt_inventory;

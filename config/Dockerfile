@@ -4,6 +4,6 @@ WORKDIR /config
 
 COPY target/*.jar config.jar
 
-EXPOSE 8082
+EXPOSE 8888
 
 ENTRYPOINT ["java","-jar","config.jar"]

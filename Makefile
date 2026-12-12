@@ -11,3 +11,12 @@ build:
 		echo "===================================="; \
 		cd $$module && mvn clean package -DskipTests && cd .. || exit 1; \
 	done
+
+# test tous les projets
+test:
+	@for module in $(MODULES); do \
+		echo "===================================="; \
+		echo " Building $$module"; \
+		echo "===================================="; \
+		cd $$module && mvn test && cd .. || exit 1; \
+	done

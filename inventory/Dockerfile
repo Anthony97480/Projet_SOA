@@ -4,6 +4,6 @@ WORKDIR /inventory
 
 COPY target/*.jar inventory.jar
 
-EXPOSE 8081
+EXPOSE 8082
 
 ENTRYPOINT ["java","-jar","inventory.jar"]

@@ -7,19 +7,19 @@ import java.sql.Statement;
 
 public class DatabaseInit {
 
-    public static void init(String URL) {
-        create_client(URL);
-        create_commande(URL);
+    public static void init() {
+        create_client();
+        create_commande();
     }
 
-    private static void create_client(String URL) {
+    private static void create_client() {
         String sql = "CREATE TABLE IF NOT EXISTS clients (" +
                     "id INTEGER PRIMARY KEY AUTOINCREMENT," +
                     "firstname TEXT NOT NULL," +
                     "lastname TEXT NOT NULL" +
                     ");";
         
-        try(Connection conn = Database.connect(URL);
+        try(Connection conn = Database.connect();
             Statement stmt = conn.createStatement()){
 
             stmt.execute(sql);
@@ -29,7 +29,7 @@ public class DatabaseInit {
         }
     }
     
-    private static void create_commande(String URL) {
+    private static void create_commande() {
         String sql = "CREATE TABLE IF NOT EXISTS orders (" +
                     "id INTEGER PRIMARY KEY AUTOINCREMENT," +
                     "client_id INTEGER," +
@@ -39,7 +39,7 @@ public class DatabaseInit {
                     "FOREIGN KEY (client_id) REFERENCES clients(id)" +
                     ");";
         
-        try(Connection conn = Database.connect(URL);
+        try(Connection conn = Database.connect();
             Statement stmt = conn.createStatement()){
 
             stmt.execute(sql);

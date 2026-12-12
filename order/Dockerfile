@@ -4,6 +4,6 @@ WORKDIR /order
 
 COPY target/*.jar order.jar
 
-EXPOSE 8080
+EXPOSE 8081
 
 ENTRYPOINT ["java","-jar","order.jar"]

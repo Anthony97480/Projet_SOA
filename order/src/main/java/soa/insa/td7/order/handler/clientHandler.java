@@ -19,7 +19,7 @@ public class clientHandler {
     public void AddClient(Client clt) {
         String sql = "INSERT INTO clients(firstname, lastname) VALUES(?, ?)";
 
-        try (Connection conn = Database.connect(URL);
+        try (Connection conn = Database.connect();
             PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, clt.getFirstName());
@@ -34,7 +34,7 @@ public class clientHandler {
     public Client getClientByID(int id) {
         String sql = "SELECT * FROM clients WHERE id = ?";
 
-        try(Connection conn = Database.connect(URL); PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(Connection conn = Database.connect(); PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, id);
             ResultSet rs = stmt.executeQuery();
 
@@ -56,7 +56,7 @@ public class clientHandler {
     public void DeleteClientByID(int id){
         String sql = "DELETE FROM clients WHERE id = ?";
 
-        try(Connection conn = Database.connect(URL);
+        try(Connection conn = Database.connect();
             PreparedStatement stmt = conn.prepareStatement(sql)){
             
             stmt.setInt(1, id);
@@ -76,7 +76,7 @@ public class clientHandler {
                     "lastname=? " +
                     "WHERE id=?";
         
-        try(Connection conn = Database.connect(URL); PreparedStatement stmt = conn.prepareStatement(sql) ) {
+        try(Connection conn = Database.connect(); PreparedStatement stmt = conn.prepareStatement(sql) ) {
             stmt.setString(1, new_firstname);
             stmt.setString(2, new_lastname);
             stmt.setInt(3, id);

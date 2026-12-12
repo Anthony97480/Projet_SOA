@@ -4,9 +4,14 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+import org.springframework.beans.factory.annotation.Value;
+
 public class Database {
 
-    public static Connection connect(String URL) throws SQLException {
-        return DriverManager.getConnection(URL);
+    @Value("${db.connect}")
+	private static String bdd;
+
+    public static Connection connect() throws SQLException {
+        return DriverManager.getConnection(bdd);
     }
 }

@@ -16,16 +16,14 @@ services:
       context: ./inventory
     container_name: inventory
     ports:
-      - "8081:8081"
+      - "8082:8082"
     environment:
+      SPRING_APPLICATION_NAME: inventory
       EUREKA_SERVER_URL: http://discovery:8761/eureka/
-      SPRING_CLOUD_CONFIG_URI: http://config:8888
-      SPRING_CONFIG_IMPORT: optional:configserver:${SPRING_CLOUD_CONFIG_URI}
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config:8888
     depends_on:
-      config:
-        condition: service_healthy
-      discovery:
-        condition: service_healthy
+      - config
+      - discovery
     networks:
       - backend
     restart: unless-stopped
@@ -35,16 +33,14 @@ services:
       context: ./order
     container_name: order
     ports:
-      - "8080:8080"
+      - "8081:8081"
     environment:
+      SPRING_APPLICATION_NAME: order
       EUREKA_SERVER_URL: http://discovery:8761/eureka/
-      SPRING_CLOUD_CONFIG_URI: http://config:8888
-      SPRING_CONFIG_IMPORT: optional:configserver:${SPRING_CLOUD_CONFIG_URI}
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config:8888
     depends_on:
-      config:
-        condition: service_healthy
-      discovery:
-        condition: service_healthy
+      - config
+      - discovery
     networks:
       - backend
     restart: unless-stopped
@@ -54,12 +50,11 @@ services:
       context: ./config
     container_name: config
     ports:
-      - "8082:8082"
+      - "8888:8888"
     environment:
       EUREKA_SERVER_URL: http://discovery:8761/eureka/
     depends_on:
-      discovery:
-        condition: service_healthy
+      - discovery
     networks:
       - backend
     restart: unless-stopped

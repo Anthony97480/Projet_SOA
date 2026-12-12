@@ -24,9 +24,9 @@ public class OrderApplication {
 
 
 	public static void main(String[] args) {
-		String db_URL = "jdbc:sqlite:client.db";
+		//String bd_URL = "jdbc:sqlite:client.db";
 
-		DatabaseInit.init(db_URL);
+		DatabaseInit.init();
 
 		SpringApplication.run(OrderApplication.class, args);
 	}

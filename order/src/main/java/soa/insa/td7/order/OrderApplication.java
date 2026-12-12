@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.web.client.RestClient;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
+import org.springframework.boot.ApplicationRunner;
 
 @SpringBootApplication
 public class OrderApplication {
@@ -26,9 +27,14 @@ public class OrderApplication {
 	public static void main(String[] args) {
 		//String bd_URL = "jdbc:sqlite:client.db";
 
-		DatabaseInit.init();
+		//DatabaseInit.init();
 
 		SpringApplication.run(OrderApplication.class, args);
+	}
+
+	@Bean
+	public ApplicationRunner initDataBase(){
+		return RunDatabase -> {DatabaseInit.init();};
 	}
 
 }

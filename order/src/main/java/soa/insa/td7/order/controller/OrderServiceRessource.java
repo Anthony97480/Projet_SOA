@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.client.RestClient;
 
 import java.util.List;
@@ -19,12 +20,12 @@ import soa.insa.td7.order.model.*;
 @RestController
 @RequestMapping("/api/client")
 public class OrderServiceRessource {
-	String db_URL = "test";//"jdbc:sqlite:client.db";
+	String db_URL = "jdbc:sqlite:client.db";
 	clientHandler clt_handler = new clientHandler(db_URL);
 	commandeHandler order_handler = new commandeHandler(db_URL);
-	
-	
+
 	@Autowired 
+	@Qualifier("restClientInventory")
 	private RestClient rest_clt_inventory;
 
 	//Get

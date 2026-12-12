@@ -109,7 +109,7 @@ jobs:
 
 
   build-discovery-service:
-    name: Compilation, tests et Docker du microservice InventoryService
+    name: Compilation, tests et Docker du microservice DiscoveryService
     runs-on: ubuntu-latest
     
     steps:
@@ -159,7 +159,7 @@ jobs:
 
 
   build-configServer-service:
-    name: Compilation, tests et Docker du microservice InventoryService
+    name: Compilation, tests et Docker du microservice ConfigurationService
     runs-on: ubuntu-latest
     
     steps:

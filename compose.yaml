@@ -19,8 +19,13 @@ services:
       - "8081:8081"
     environment:
       EUREKA_SERVER_URL: http://discovery:8761/eureka/
+      SPRING_CLOUD_CONFIG_URI: http://config:8888
+      SPRING_CONFIG_IMPORT: optional:configserver:${SPRING_CLOUD_CONFIG_URI}
     depends_on:
-      - discovery
+      config:
+        condition: service_healthy
+      discovery:
+        condition: service_healthy
     networks:
       - backend
     restart: unless-stopped
@@ -33,8 +38,13 @@ services:
       - "8080:8080"
     environment:
       EUREKA_SERVER_URL: http://discovery:8761/eureka/
+      SPRING_CLOUD_CONFIG_URI: http://config:8888
+      SPRING_CONFIG_IMPORT: optional:configserver:${SPRING_CLOUD_CONFIG_URI}
     depends_on:
-      - discovery
+      config:
+        condition: service_healthy
+      discovery:
+        condition: service_healthy
     networks:
       - backend
     restart: unless-stopped
@@ -48,7 +58,8 @@ services:
     environment:
       EUREKA_SERVER_URL: http://discovery:8761/eureka/
     depends_on:
-      - discovery
+      discovery:
+        condition: service_healthy
     networks:
       - backend
     restart: unless-stopped

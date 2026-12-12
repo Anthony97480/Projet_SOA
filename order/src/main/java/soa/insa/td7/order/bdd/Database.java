@@ -17,6 +17,8 @@ public class Database {
         Database.bdd = bdd;
     }
 
+    //private static String bdd = "jdbc:sqlite:client.db";
+
     public static Connection connect() throws SQLException {
         return DriverManager.getConnection(bdd);
     }

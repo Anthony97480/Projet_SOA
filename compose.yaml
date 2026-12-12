@@ -18,7 +18,6 @@ services:
     ports:
       - "8082:8082"
     environment:
-      SPRING_APPLICATION_NAME: inventory
       EUREKA_SERVER_URL: http://discovery:8761/eureka/
       SPRING_CONFIG_IMPORT: optional:configserver:http://config:8888
     depends_on:
@@ -35,7 +34,6 @@ services:
     ports:
       - "8081:8081"
     environment:
-      SPRING_APPLICATION_NAME: order
       EUREKA_SERVER_URL: http://discovery:8761/eureka/
       SPRING_CONFIG_IMPORT: optional:configserver:http://config:8888
     depends_on:

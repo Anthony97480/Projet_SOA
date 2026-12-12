@@ -25,7 +25,7 @@ public class OrderServiceRessource {
 	commandeHandler order_handler = new commandeHandler(db_URL);
 
 	@Autowired 
-	@Qualifier("restClientInventory")
+	//@Qualifier("restClientInventory")
 	private RestClient rest_clt_inventory;
 
 	//Get

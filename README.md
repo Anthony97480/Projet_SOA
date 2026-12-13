@@ -6,18 +6,18 @@
    1) Gestion des Client
       1) Création d'un client
       2) Modification des informations d'un client (ici le nom)
-      3) Supression d'un client
+      3) Suppression d'un client
    2) Gestion des commande
       1) Création de nouvelle commande
          1) intéraction avec le service inventory pour vérifier le stock disponible pour un produit donnée
-      2) Supréssion de commandes
+      2) Suppression de commandes
       3) récupération de commandes
 2) discovery
    1) Joue le role de LoadBalancer pour les différents service de l'application
 3) inventory
    1) Gestion du stock
       1) Ajout de produit
-      2) Supession de produit
+      2) Suppession de produit
       3) Update de la quantité de produit disponible
       4) Récupération d'un ou plusieurs produit
    2) Vérification du stock (Gestion du Restock)

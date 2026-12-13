@@ -1,3 +1,3 @@
-# Projet_SOA
+# Projet_SOA: Application e-commerce en microservice
 
-## Application e-commerce en microservice
+## Order Service

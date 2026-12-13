@@ -10,11 +10,8 @@ import java.sql.SQLException;
 
 
 public class clientHandler {
-    private static String URL;
 
-    public clientHandler(String URL) {
-        this.URL = URL;
-    }
+    public clientHandler() {}
 
     public void AddClient(Client clt) {
         String sql = "INSERT INTO clients(firstname, lastname) VALUES(?, ?)";
@@ -62,7 +59,7 @@ public class clientHandler {
             stmt.setInt(1, id);
             stmt.executeUpdate();
 
-            commandeHandler order_handler = new commandeHandler(URL);
+            commandeHandler order_handler = new commandeHandler();
             order_handler.DeleteAllOrder(id);
 
         } catch(SQLException e) {

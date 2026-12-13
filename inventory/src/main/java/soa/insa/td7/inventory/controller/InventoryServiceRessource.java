@@ -17,14 +17,22 @@ import soa.insa.td7.inventory.model.*;
 @RestController
 @RequestMapping("/api/stock")
 public class InventoryServiceRessource {
-    String db_URL = "jdbc:sqlite:stock.db";
-    inventoryHandler stock_handler = new inventoryHandler(db_URL);
+    inventoryHandler stock_handler = new inventoryHandler();
+    RestockHandler restock_handler = new RestockHandler();
 
     //GET
     @GetMapping("/{product_id}")
     public Stock getProduct(@PathVariable int product_id) {
         Stock product = stock_handler.getProductById(product_id);
         return product;
+    }
+    @GetMapping("/Request")
+    public List<ReStock> getAllRequest() {
+        return restock_handler.getAllStock();
+    }
+    @GetMapping("/Request/{product_id}")
+    public List<ReStock> getProductRequest(@PathVariable int product_id) {
+        return restock_handler.getAllStockById(product_id);
     }
 
     //POST
@@ -35,7 +43,8 @@ public class InventoryServiceRessource {
     //faire une bdd de demande de restock
     @PostMapping("/{product_id}/amount/{request_amount}")
     public String ReStockRequest(@PathVariable int product_id, @PathVariable int request_amount) {
-        return "Not enought product, waiting for restock";
+        String result = restock_handler.addRequest(product_id, request_amount);
+        return "Not enought product. " + result;
     }
 
     //PUT
@@ -48,5 +57,10 @@ public class InventoryServiceRessource {
     @DeleteMapping("/{product_id}")
     public String delProduct(@PathVariable int product_id) {
         return stock_handler.delProductById(product_id);
+    }
+    @DeleteMapping("/Request/{request_id}")
+    public String delRequest(@PathVariable int request_id) {
+        restock_handler.DeleteStockById(request_id);
+        return "Request id" + request_id + " deleted!";
     }
 }

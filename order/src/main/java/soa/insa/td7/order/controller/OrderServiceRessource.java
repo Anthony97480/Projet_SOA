@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.client.RestClient;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import soa.insa.td7.order.handler.*;
@@ -20,13 +21,32 @@ import soa.insa.td7.order.model.*;
 @RestController
 @RequestMapping("/api/client")
 public class OrderServiceRessource {
-	String db_URL = "jdbc:sqlite:client.db";
-	clientHandler clt_handler = new clientHandler(db_URL);
-	commandeHandler order_handler = new commandeHandler(db_URL);
+	clientHandler clt_handler = new clientHandler();
+	commandeHandler order_handler = new commandeHandler();
 
 	@Autowired 
-	//@Qualifier("restClientInventory")
+	@Qualifier("restClientInventory")
 	private RestClient rest_clt_inventory;
+
+	private class clt_order{
+		private String name;
+		private commandes order;
+
+		public clt_order(String name, commandes order) {
+			this.name = name;
+			this.order = order;
+		}
+
+		public clt_order() {}
+
+		//getter
+		public String getName() {return this.name;}
+		public commandes getOrder() {return this.order;}
+
+		//setter
+		public void setName(String name) {this.name = name;}
+		public void setOrder(commandes order) {this.order = order;}
+	}
 
 	//Get
 	@GetMapping("/{clt_id}")
@@ -35,15 +55,23 @@ public class OrderServiceRessource {
 		return client;
 	}
 	@GetMapping("/{clt_id}/order")
-	public List<commandes> ClientOrder(@PathVariable int clt_id) {
+	public List<clt_order> ClientOrder(@PathVariable int clt_id) {
 		List<commandes> OrderList = order_handler.GetClientOrder(clt_id);
-		return OrderList;
+		List<clt_order> ClientOrderList = new ArrayList<>();
+
+		for (commandes order: OrderList) {
+			clt_order ClientOrder = new clt_order(order_handler.getProductName(order.getProductId(), rest_clt_inventory), order);
+			ClientOrderList.add(ClientOrder);
+		}
+
+		return ClientOrderList;
 	}
 	@GetMapping("/{clt_id}/order/{order_id}")
-	public commandes infosOrder(@PathVariable int clt_id, @PathVariable int order_id) {
+	public clt_order infosOrder(@PathVariable int clt_id, @PathVariable int order_id) {
 		commandes order = order_handler.getOrderByID(order_id);
 		if(order.getClientId() == clt_id) {
-			return order;
+			clt_order ClientOrder = new clt_order(order_handler.getProductName(order.getProductId(), rest_clt_inventory), order);
+			return ClientOrder;
 		}
 
 		return null;

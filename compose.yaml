@@ -21,8 +21,10 @@ services:
       EUREKA_SERVER_URL: http://discovery:8761/eureka/
       SPRING_CONFIG_IMPORT: optional:configserver:http://config:8888
     depends_on:
-      - config
-      - discovery
+      config:
+        condition: service_healthy
+      discovery:
+        condition: service_started
     networks:
       - backend
     restart: unless-stopped
@@ -37,8 +39,10 @@ services:
       EUREKA_SERVER_URL: http://discovery:8761/eureka/
       SPRING_CONFIG_IMPORT: optional:configserver:http://config:8888
     depends_on:
-      - config
-      - discovery
+      config:
+        condition: service_healthy
+      discovery:
+        condition: service_started
     networks:
       - backend
     restart: unless-stopped
@@ -49,6 +53,12 @@ services:
     container_name: config
     ports:
       - "8888:8888"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8888/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 20s
     environment:
       EUREKA_SERVER_URL: http://discovery:8761/eureka/
     depends_on:

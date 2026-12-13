@@ -7,15 +7,15 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.web.client.RestClient;
+
 import soa.insa.td7.order.bdd.Database;
+import soa.insa.td7.order.model.StockResponse;
 import soa.insa.td7.order.model.commandes;
 
 public class commandeHandler {
-	private static String URL;
 
-    public commandeHandler(String URL) {
-        this.URL = URL;
-    }
+    public commandeHandler() {}
     
     public void AddOrder(commandes order) {
     	String sql = "INSERT INTO orders(client_id, product_id, amount, status) VALUES(?, ?, ?, ?)";
@@ -119,4 +119,9 @@ public class commandeHandler {
         }
     }
     
+
+    public String getProductName(int product_id, RestClient rest_clt_inventory) {
+        StockResponse product = rest_clt_inventory.get().uri("/api/stock/{product_id}", product_id).retrieve().body(StockResponse.class);
+        return product.getName();
+    }
 }

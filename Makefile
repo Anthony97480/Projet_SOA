@@ -20,3 +20,9 @@ test:
 		echo "===================================="; \
 		cd $$module && mvn test && cd .. || exit 1; \
 	done
+
+start:
+	docker compose up --build -d
+
+stop:
+	docker compose down
